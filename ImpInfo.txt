@@ -1,0 +1,24 @@
+React is a javascript library for web and UI.
+Why: We can achieve transitions smoothly and instantly. We never see a new page loading. A react app almost feels like a mobile app. With react, we can achieve great user experiences with ease. Using vanilla Javascript is not a realistic option for building highly responsive SPAs.
+React provides easier way to build complex web apps and UI. React has active and versatile ecosystem.
+
+In html, defer and async keywords are used in script tag. 
+If we do not use it, browser will start parsing html -> finds script tag -> pauses html parse -> downloads .js files -> executes .js files -> then resumes parsing html again.
+If we do use it, browser will start parsing html -> finds script tag -> does not pause html parse, downloads .js files in parallel -> DOM has been constructed -> The deferred script .js file executes before DOMContentLoaded event fires.
+
+In normal .js file, if we write html tags, it will give compile error. But this does not happens in react applications.
+Reason: The setup is responsible for this behavior.
+React Native is used for building mobile applications.
+
+In react, we write declarative code. We define target, not the steps needed to achieve the work. React takes care of updating UI.
+In react, we write jsx a special syntax.
+In react, we do not write script tags. Reason: React uses build process, which takes the responsibility of injecting the script into html code by itself. So we do not do that. 
+Code we write in react, is transformed and then given to the browser. The need for transformation is that we are using jsx syntax, which is not executable in the browser. JSX is not a javascript feature. Thus transformation of code is required.  Also, the code written would be optimal for production. So that is also the reason for code transformation.
+
+
+
+
+
+Questions:
+What is the use of vite? What it does.
+
