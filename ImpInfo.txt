@@ -14,11 +14,19 @@ In react, we write declarative code. We define target, not the steps needed to a
 In react, we write jsx a special syntax.
 In react, we do not write script tags. Reason: React uses build process, which takes the responsibility of injecting the script into html code by itself. So we do not do that. 
 Code we write in react, is transformed and then given to the browser. The need for transformation is that we are using jsx syntax, which is not executable in the browser. JSX is not a javascript feature. Thus transformation of code is required.  Also, the code written would be optimal for production. So that is also the reason for code transformation.
+Purpose of default keyword in exporting: to have a single thing exported (named and unnamed both) in a single file.
+We can export functions, objects, arrays, etc. When using default in export, we have to change the import statement as well. We might have to use below:
+import * as any_var_of_choice from '/path/to/file';
 
-
+We can have multiple exports in same file: but only 1 default in 1 file. 
+import multiply, { PI, add } from "./math.js"; // in this, multiply is default, others are normal exports.
 
 
 
 Questions:
 What is the use of vite? What it does.
+
+JS Practice:
+Arrays and utility methods.
+Objects and utility methods.
 
