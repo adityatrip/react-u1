@@ -2,6 +2,8 @@ React is a javascript library for web and UI.
 Why: We can achieve transitions smoothly and instantly. We never see a new page loading. A react app almost feels like a mobile app. With react, we can achieve great user experiences with ease. Using vanilla Javascript is not a realistic option for building highly responsive SPAs.
 React provides easier way to build complex web apps and UI. React has active and versatile ecosystem.
 
+--- JAVASCRIPT ---
+
 In html, defer and async keywords are used in script tag. 
 If we do not use it, browser will start parsing html -> finds script tag -> pauses html parse -> downloads .js files -> executes .js files -> then resumes parsing html again.
 If we do use it, browser will start parsing html -> finds script tag -> does not pause html parse, downloads .js files in parallel -> DOM has been constructed -> The deferred script .js file executes before DOMContentLoaded event fires.
@@ -30,3 +32,19 @@ JS Practice:
 Arrays and utility methods.
 Objects and utility methods.
 
+
+--- REACT ESSENTIALS ---
+Components : offer reusability, place related code in one place, and provide Separation of concern (each component performs single task only, and can be reused again and again).
+Component name must start with capital letter, and component must return a renderable view.
+We can use files with extension .jsx and .js. It depends upon build process, what we have configured.
+Components can be used as a template where same structure can be used to reder different data.
+
+In order to set the dynamic value in react, we will use {}. Inside curly braces, we can write any mathematical expression, or call a function which will output a string or some jsx code.
+While putting src attribute of img built in html tag, we do not use direct path, as it may be lost some where during build process.
+It is recommended to use dynamic value. 
+Normally css and images are not directly imported into javascript file. But due to build process present in react project setup, it is possible.
+
+PROPS:
+
+Values passed as component selector attributes, are called props. These enable us to use a component with dynamic data. Other wise we will show static data. 
+Component can show dynamic data using props.
