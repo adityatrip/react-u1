@@ -1,35 +1,6 @@
-import reactCoreConecpt from './assets/react-core-concepts.png';
-const reactDescs = ['Fundamental', 'Crucial', 'Core'];
-import componentImg from './assets/components.png';
+import Header from './components/Header.jsx'
 import {CORE_CONCEPTS} from './data.js';
-
-function getRandomInt(max) {
-  return Math.floor(Math.random() * (max + 1));
-}
-
-// first custom component
-function Header() {
-  const desc = reactDescs[getRandomInt(2)];
-
-  return (<header>
-    <img src={reactCoreConecpt} alt="Stylized atom" />
-    <h1>React Essentials</h1>
-    <p>
-      {desc} React concepts you will need for almost any app you are
-      going to build!
-    </p>
-  </header>)
-}
-
-function CoreConcepts({title, image, description}) {
-  return (
-    <li>
-      <img src={image} alt={title}></img>
-      <h3>{title}</h3>
-      <p>{description}</p>
-    </li>
-  )
-}
+import CoreConcepts from './components/CoreConcepts.jsx';
 
 function App() {
   return (

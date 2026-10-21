@@ -48,3 +48,5 @@ PROPS:
 
 Values passed as component selector attributes, are called props. These enable us to use a component with dynamic data. Other wise we will show static data. 
 Component can show dynamic data using props.
+
+Try to have a single component in a a single file. We can have multiple components in single file, but it is not recommended.
