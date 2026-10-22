@@ -48,5 +48,16 @@ PROPS:
 
 Values passed as component selector attributes, are called props. These enable us to use a component with dynamic data. Other wise we will show static data. 
 Component can show dynamic data using props.
-
+Props object must be provided in the function, even if we are not actually passing the props. It will be empty(not entirely).
+There are some inbuild props which we will always get. 
+children
+onClick is an event listener, but is a prop only, as they are individual components provided by react.
+We should not call the function and just pass the function as a value.
+// <button onClick={handleClick}>{props.children}</button>.
+If we call the function, it will be executed early, which is not the desired feature in most of the cases. We want: once user clicks button, function should be called.
 Try to have a single component in a a single file. We can have multiple components in single file, but it is not recommended.
+If we want to register different css files, component based or module based, then we have to register those files at: index.jsx
+React do not automatically take the css files into consideration.
+Also, if we include the css file import in the component jsx file (where it is being used), then also it will work.
+So, the css import in Component.jsx file, are not scoped to that component only. These styles are available to all the code. 
+If we write some content inside opening and closing tags of custom component, then react actually does not know what exactly to do with content. So it simply ignores the content by default.

@@ -1,5 +1,6 @@
 const reactDescs = ['Fundamental', 'Crucial', 'Core'];
 import reactCoreConecpt from '../assets/react-core-concepts.png';
+import "./Header.css"; // Here also it can be included.
 
 // first custom component
 export default function Header() {
