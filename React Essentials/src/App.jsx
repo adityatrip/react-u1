@@ -9,6 +9,10 @@ function App() {
         console.log('Hello world')
     }
 
+    function handleClickGeneric(name) {
+        console.log(name);
+    }
+
     return (
         <div>
             <Header></Header>
@@ -26,7 +30,7 @@ function App() {
                     <h2>Examples</h2>
                     <menu>
                         <TabButton onSelect={handleClick}>Components</TabButton>
-                        <TabButton>JSX</TabButton>
+                        <TabButton onSelect={ () => handleClickGeneric('JSX')}>JSX</TabButton>
                         <TabButton>Props</TabButton>
                         <TabButton>State</TabButton>
                     </menu>
