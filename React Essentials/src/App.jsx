@@ -11,7 +11,7 @@ function App() {
     // useState return an array of only 2 elements. first element is current data snapshot for component, which will be latest.
     // Second element is the function, that can be executed to update this variable (first element). 
     // Calling this second element function also tells react to reload the component again. 
-    const [tabActionMessage, updateTabContent] = useState('components');
+    const [tabActionMessage, updateTabContent] = useState();
 
     let tabContent = 'Please select a tab.';
 
@@ -42,15 +42,21 @@ function App() {
                         <TabButton onSelect={ () => handleClickGeneric('state')}>State</TabButton>
                     </menu>
                     {/* <p>{tabActionMessage}</p> */}
-                    <div id='tab-content'>
-                        <h3>{EXAMPLES[tabActionMessage].title}</h3>
-                        <p>{EXAMPLES[tabActionMessage].description}</p>
-                        <pre>
-                            <code>
-                                {EXAMPLES[tabActionMessage].code}
-                            </code>
-                        </pre>
-                    </div>
+                    {/* Below approach can be altered with && usage, and using null as else part of ternary expression.
+                    We can also use a separate variable, set the value dynamically outside jsx, but inside component, and simply output the variable. */}
+                    {!tabActionMessage ? 
+                        <p>Please select a topic.</p> 
+                        : 
+                        <div id='tab-content'>
+                            <h3>{EXAMPLES[tabActionMessage].title}</h3>
+                            <p>{EXAMPLES[tabActionMessage].description}</p>
+                            <pre>
+                                <code>
+                                    {EXAMPLES[tabActionMessage].code}
+                                </code>
+                            </pre>
+                        </div>
+                    }
                 </section>
             </main>
         </div>
