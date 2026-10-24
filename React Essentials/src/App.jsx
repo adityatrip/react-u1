@@ -1,10 +1,10 @@
+import { useState } from 'react';
+
 import Header from './components/Header.jsx'
 import { CORE_CONCEPTS } from './data.js';
 import CoreConcepts from './components/CoreConcepts.jsx';
 import TabButton from './components/TabButton.jsx';
 import { EXAMPLES } from './data-with-examples.js';
-
-import { useState } from 'react';
 
 function App() {
     // const tabActionMessage = useState('Please select a tab');
@@ -36,17 +36,25 @@ function App() {
                 <section id='examples'>
                     <h2>Examples</h2>
                     <menu>
-                        <TabButton onSelect={() => handleClickGeneric('components')}>Components</TabButton>
-                        <TabButton onSelect={ () => handleClickGeneric('jsx')}>JSX</TabButton>
-                        <TabButton onSelect={ () => handleClickGeneric('props')}>Props</TabButton>
-                        <TabButton onSelect={ () => handleClickGeneric('state')}>State</TabButton>
+                        <TabButton
+                            onSelect={() => handleClickGeneric('components')}
+                            isSelected={tabActionMessage === 'components'}>Components</TabButton>
+                        <TabButton
+                            onSelect={() => handleClickGeneric('jsx')}
+                            isSelected={tabActionMessage === 'jsx'}>JSX</TabButton>
+                        <TabButton
+                            onSelect={() => handleClickGeneric('props')}
+                            isSelected={tabActionMessage === 'props'}>Props</TabButton>
+                        <TabButton
+                            onSelect={() => handleClickGeneric('state')}
+                            isSelected={tabActionMessage === 'state'}>State</TabButton>
                     </menu>
                     {/* <p>{tabActionMessage}</p> */}
                     {/* Below approach can be altered with && usage, and using null as else part of ternary expression.
                     We can also use a separate variable, set the value dynamically outside jsx, but inside component, and simply output the variable. */}
-                    {!tabActionMessage ? 
-                        <p>Please select a topic.</p> 
-                        : 
+                    {!tabActionMessage ?
+                        <p>Please select a topic.</p>
+                        :
                         <div id='tab-content'>
                             <h3>{EXAMPLES[tabActionMessage].title}</h3>
                             <p>{EXAMPLES[tabActionMessage].description}</p>
