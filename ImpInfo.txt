@@ -54,6 +54,16 @@ children
 onClick is an event listener, but is a prop only, as they are individual components provided by react.
 We should not call the function and just pass the function as a value.
 // <button onClick={handleClick}>{props.children}</button>.
+In order to call a click listener onClick, if we have to pass a parameter, then we write code below:
+<TabButton onSelect={ () => handleClickGeneric('JSX')}>JSX</TabButton>
+Important to note: 
+React will load the component only once, if it is encountered. But there is no way to reload the component in react.
+Due to this, if we simply update the value and expect the UI to be updated. It will not happen.
+Thus we use functions like useState. (hooks, they start with use generally.)
+They must be called inside react components or custom react hooks.
+Also they must be called on top level, and not inside some nested function inside component.
+
+
 If we call the function, it will be executed early, which is not the desired feature in most of the cases. We want: once user clicks button, function should be called.
 Try to have a single component in a a single file. We can have multiple components in single file, but it is not recommended.
 If we want to register different css files, component based or module based, then we have to register those files at: index.jsx

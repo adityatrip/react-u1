@@ -2,15 +2,22 @@ import Header from './components/Header.jsx'
 import { CORE_CONCEPTS } from './data.js';
 import CoreConcepts from './components/CoreConcepts.jsx';
 import TabButton from './components/TabButton.jsx';
+import { EXAMPLES } from './data-with-examples.js';
+
+import { useState } from 'react';
 
 function App() {
+    // const tabActionMessage = useState('Please select a tab');
+    // useState return an array of only 2 elements. first element is current data snapshot for component, which will be latest.
+    // Second element is the function, that can be executed to update this variable (first element). 
+    // Calling this second element function also tells react to reload the component again. 
+    const [tabActionMessage, updateTabContent] = useState('components');
 
-    function handleClick() {
-        console.log('Hello world')
-    }
+    let tabContent = 'Please select a tab.';
 
     function handleClickGeneric(name) {
-        console.log(name);
+        // tabContent = name;
+        updateTabContent(name);
     }
 
     return (
@@ -29,12 +36,21 @@ function App() {
                 <section id='examples'>
                     <h2>Examples</h2>
                     <menu>
-                        <TabButton onSelect={handleClick}>Components</TabButton>
-                        <TabButton onSelect={ () => handleClickGeneric('JSX')}>JSX</TabButton>
-                        <TabButton>Props</TabButton>
-                        <TabButton>State</TabButton>
+                        <TabButton onSelect={() => handleClickGeneric('components')}>Components</TabButton>
+                        <TabButton onSelect={ () => handleClickGeneric('jsx')}>JSX</TabButton>
+                        <TabButton onSelect={ () => handleClickGeneric('props')}>Props</TabButton>
+                        <TabButton onSelect={ () => handleClickGeneric('state')}>State</TabButton>
                     </menu>
-
+                    {/* <p>{tabActionMessage}</p> */}
+                    <div id='tab-content'>
+                        <h3>{EXAMPLES[tabActionMessage].title}</h3>
+                        <p>{EXAMPLES[tabActionMessage].description}</p>
+                        <pre>
+                            <code>
+                                {EXAMPLES[tabActionMessage].code}
+                            </code>
+                        </pre>
+                    </div>
                 </section>
             </main>
         </div>
