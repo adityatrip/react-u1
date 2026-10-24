@@ -27,11 +27,16 @@ function App() {
                 <section id='core-concepts'>
                     <h2>Time to get started!</h2>
                     <ul>
+                        {CORE_CONCEPTS.map((conceptItem) => <CoreConcepts {...conceptItem} key={conceptItem.title}></CoreConcepts>)}
+                        Above approach uses map function of js, which return a new array consisting of 
+                    </ul>
+                        {/* This below approach is not perfect. We still have a better approach on displaying Core Concepts array. */}
+                    {/* <ul>
                         <CoreConcepts title={CORE_CONCEPTS[0].title} image={CORE_CONCEPTS[0].image} description={CORE_CONCEPTS[0].description} />
                         <CoreConcepts {...CORE_CONCEPTS[1]} />
                         <CoreConcepts {...CORE_CONCEPTS[2]} />
                         <CoreConcepts {...CORE_CONCEPTS[3]} />
-                    </ul>
+                    </ul> */}
                 </section>
                 <section id='examples'>
                     <h2>Examples</h2>
