@@ -1,7 +1,8 @@
-export default function TabButton(props) {
+export default function TabButton({isSelected, children, ...restProps}) {
 
-    
     return <li>
-        <button className={props.isSelected ? "active" : ""} onClick={props.onSelect}>{props.children}</button>
+        <button className={isSelected ? "active" : ""} {...restProps} >
+            {children}
+        </button>
     </li>
 }

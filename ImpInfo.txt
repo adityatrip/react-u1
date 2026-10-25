@@ -51,6 +51,7 @@ Component can show dynamic data using props.
 Props object must be provided in the function, even if we are not actually passing the props. It will be empty(not entirely).
 There are some inbuild props which we will always get. 
 children
+
 onClick is an event listener, but is a prop only, as they are individual components provided by react.
 We should not call the function and just pass the function as a value.
 // <button onClick={handleClick}>{props.children}</button>.
@@ -62,6 +63,10 @@ Due to this, if we simply update the value and expect the UI to be updated. It w
 Thus we use functions like useState. (hooks, they start with use generally.)
 They must be called inside react components or custom react hooks.
 Also they must be called on top level, and not inside some nested function inside component.
+Props can also be forwarded. They are not automatically forwarded. But if we want, we can use rest operator of javascript to forward props from one component to another component.
+we will receive props like ...remainingProps in Component function arguements, and then use them as below.
+<htmlElement {a, b, c, ...remainingProps}> Instead of assigning props separately. This advanced approach reduces code written.
+This can be useful in making structural wrapper components. 
 
 In jsx, we can simply output elements of an array like below:
 {[1,2,3,4,5]} // 1 2 3 4 5
