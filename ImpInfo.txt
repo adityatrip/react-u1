@@ -38,6 +38,12 @@ Components : offer reusability, place related code in one place, and provide Sep
 Component name must start with capital letter, and component must return a renderable view.
 We can use files with extension .jsx and .js. It depends upon build process, what we have configured.
 Components can be used as a template where same structure can be used to reder different data.
+Multiple Component instances are isolated. They do not know about other instances of same component. 
+if we use 
+<A></A>
+<A ...customProps></A>
+
+Then both are same component's instances, but are unaware of each other and work in isolation.
 
 In order to set the dynamic value in react, we will use {}. Inside curly braces, we can write any mathematical expression, or call a function which will output a string or some jsx code.
 While putting src attribute of img built in html tag, we do not use direct path, as it may be lost some where during build process.
@@ -85,3 +91,23 @@ It shows error: Jsx code must have 1 parent element.
 Also we can only return 1 element per component, not 2+ sibling elements. Also, we are calling React.createElement behind the scene, which might not work while returning 2 or more elements.
 That is why we need a wrapping div. But it is unnecessary. Now we have fragements, which is just <Fragment></Fragment> syntax, 
 which acts as wrapping element, but is not present in the dom after UI is rendered. Alternative is <> </> which avoids an import as well.
+
+HOOKS:
+
+Two points to note for useState:
+1. While updating the value of a variable which is declared using useState, the function provides the previous value automatically as an arguement if we are using the anonymous function.
+So, if we write: 
+toggleValue (v1 => !v1). Here, v1 is automatically the previous value for value variable. 
+2. If we just want to toggle the value from true to false, then code: 
+toggleValue(!v1); // incorrect.
+is not the correct approach. We should use as above.
+Reason: It reads value from render closure, and that value can be stale. Also, this function schedules the update process, but does not acts instantly. 
+Even it takes 1 mili second, it is still not instant, but is scheduled. So if we repeat, both statements will take same value and change it once only, which is not the expected behavior.
+If we repeat the toggle statement 2 times it should have no affect. But with incorrect approach, it does not happens.
+
+
+LIFTING the state up:
+
+Use case: If there are 2 or more components, who use separate states, and they require states of each other for some purpose, then 
+We will manage the state of that variable in the closest ancestor component, who is managing or containing both components.
+This is called lifting up the state.
