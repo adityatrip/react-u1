@@ -23,8 +23,12 @@ function App() {
 
 	const [gameTurns, setGameTurn] = useState([]);
 	const activePlayer = deriveActivePlayer(gameTurns);
+	const [players, setPlayers] = useState({
+		X: 'player 1',
+		O: 'Player 2'
+	})
 
-	let gameBoard = initialGameBoard;
+	let gameBoard = [...initialGameBoard.map(row => [...row] )];
 
 	for (const turns of gameTurns) {
 		const { square, player } = turns;
@@ -40,7 +44,7 @@ function App() {
 		const thirdSqrSymbol = gameBoard[combo[2].row][combo[2].col];
 
 		if (firstSqrSymbol && firstSqrSymbol === secondSqrSymbol && secondSqrSymbol === thirdSqrSymbol) {
-			winner = firstSqrSymbol;
+			winner = players[firstSqrSymbol];
 		}
 	}
 
@@ -66,14 +70,36 @@ function App() {
 		});
 	}
 
+	function handlePlayerNamechange(symbol, newName) {
+		setPlayers((prevPlayer) => {
+			return {... prevPlayer, 
+				[symbol]: newName
+			};
+		})
+ 	}
+
+	function handleRematch() {
+		setGameTurn([]);
+	}
+
 	return (
 		<main>
 			<div id='game-container'>
 				<ol id='players' className='highlight-player'>
-					<Player initialName='Player 1' symbol='X' isActive={activePlayer === 'X'}></Player>
-					<Player initialName='Player 2' symbol='O' isActive={activePlayer === 'O'}></Player>
+					<Player 
+						initialName='Player 1'
+						symbol='X'
+						isActive={activePlayer === 'X'}
+						onChangeName={handlePlayerNamechange} >
+					</Player>
+					<Player 
+						initialName='Player 2'
+						symbol='O'
+						isActive={activePlayer === 'O'}
+						onChangeName={handlePlayerNamechange}>
+					</Player>
 				</ol>
-				{(winner || hasDraw) && <GameOver winner={winner}></GameOver>}
+				{(winner || hasDraw) && <GameOver winner={winner} btnHandler={handleRematch}></GameOver>}
 				<GameBoard onSelectSquare={handleSelectSquare} board={gameBoard}></GameBoard>
 			</div>
 			<Logs turns={gameTurns} />

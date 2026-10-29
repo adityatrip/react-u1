@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-export default function Player({initialName, symbol, isActive}) {
+export default function Player({initialName, symbol, isActive, onChangeName}) {
     const [isEditing, setIsEditing] = useState(false);
     const [playerName, setPlayerName] = useState(initialName);
 
@@ -10,6 +10,9 @@ export default function Player({initialName, symbol, isActive}) {
     function handleEditClick() {
         setIsEditing(a1 => !a1); // here a1 refers to isEditing.
         console.log(isEditing);
+        if (isEditing) {
+            onChangeName(symbol,playerName);
+        }
     }
 
     function handleChange(event) { // here, event is automatically passed by react, when we change or edit the value of input field.
@@ -17,7 +20,7 @@ export default function Player({initialName, symbol, isActive}) {
     }
 
     if (isEditing) {
-        playerNameEl = <input type='text' required value={initialName} onChange={handleChange}></input>
+        playerNameEl = <input type='text' required value={playerName} onChange={handleChange}></input>
         buttonCaption = 'Save';
     }
 
