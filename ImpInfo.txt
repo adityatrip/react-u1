@@ -105,6 +105,11 @@ Reason: It reads value from render closure, and that value can be stale. Also, t
 Even it takes 1 mili second, it is still not instant, but is scheduled. So if we repeat, both statements will take same value and change it once only, which is not the expected behavior.
 If we repeat the toggle statement 2 times it should have no affect. But with incorrect approach, it does not happens.
 
+The update function from useState only guarantees freshness for its own state. React has no mechanism to inject the latest value of any other state. Other state variables if used are an ordinary closure variable.
+const handleClick = () => {
+  setA1(20);                       // schedules a1 = 20. setA1(20) only queues an update. Nothing is changed immediately.
+  setValue(prev => prev + a1);     // a1 is still 10 here!
+};
 
 LIFTING the state up:
 
