@@ -19,24 +19,7 @@ function deriveActivePlayer(gameTurns) {
 	return currentPlayer;
 }
 
-function App() {
-
-	const [gameTurns, setGameTurn] = useState([]);
-	const activePlayer = deriveActivePlayer(gameTurns);
-	const [players, setPlayers] = useState({
-		X: 'player 1',
-		O: 'Player 2'
-	})
-
-	let gameBoard = [...initialGameBoard.map(row => [...row] )];
-
-	for (const turns of gameTurns) {
-		const { square, player } = turns;
-		const { row, col } = square;
-
-		gameBoard[row][col] = player;
-	}
-
+function deriveWinner(gameBoard, players) {
 	let winner;
 	for(const combo of WINNING_COMBINATIONS) {
 		const firstSqrSymbol = gameBoard[combo[0].row][combo[0].col];
@@ -47,6 +30,33 @@ function App() {
 			winner = players[firstSqrSymbol];
 		}
 	}
+	return winner;
+}
+
+function deriveGameBoard(gameTurns) {
+	let gameBoard = [...initialGameBoard.map(row => [...row] )];
+
+	for (const turns of gameTurns) {
+		const { square, player } = turns;
+		const { row, col } = square;
+
+		gameBoard[row][col] = player;
+	}
+	return gameBoard;
+}
+
+function App() {
+
+	const [gameTurns, setGameTurn] = useState([]);
+	const activePlayer = deriveActivePlayer(gameTurns);
+	const [players, setPlayers] = useState({
+		X: 'player 1',
+		O: 'Player 2'
+	})
+
+	let gameBoard = deriveGameBoard(gameTurns);
+
+	const winner = deriveWinner(gameBoard, players);
 
 	const hasDraw = gameTurns.length === 9 && !winner;
 
