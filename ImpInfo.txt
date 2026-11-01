@@ -1,0 +1,118 @@
+React is a javascript library for web and UI.
+Why: We can achieve transitions smoothly and instantly. We never see a new page loading. A react app almost feels like a mobile app. With react, we can achieve great user experiences with ease. Using vanilla Javascript is not a realistic option for building highly responsive SPAs.
+React provides easier way to build complex web apps and UI. React has active and versatile ecosystem.
+
+--- JAVASCRIPT ---
+
+In html, defer and async keywords are used in script tag. 
+If we do not use it, browser will start parsing html -> finds script tag -> pauses html parse -> downloads .js files -> executes .js files -> then resumes parsing html again.
+If we do use it, browser will start parsing html -> finds script tag -> does not pause html parse, downloads .js files in parallel -> DOM has been constructed -> The deferred script .js file executes before DOMContentLoaded event fires.
+
+In normal .js file, if we write html tags, it will give compile error. But this does not happens in react applications.
+Reason: The setup is responsible for this behavior.
+React Native is used for building mobile applications.
+
+In react, we write declarative code. We define target, not the steps needed to achieve the work. React takes care of updating UI.
+In react, we write jsx a special syntax.
+In react, we do not write script tags. Reason: React uses build process, which takes the responsibility of injecting the script into html code by itself. So we do not do that. 
+Code we write in react, is transformed and then given to the browser. The need for transformation is that we are using jsx syntax, which is not executable in the browser. JSX is not a javascript feature. Thus transformation of code is required.  Also, the code written would be optimal for production. So that is also the reason for code transformation.
+Purpose of default keyword in exporting: to have a single thing exported (named and unnamed both) in a single file.
+We can export functions, objects, arrays, etc. When using default in export, we have to change the import statement as well. We might have to use below:
+import * as any_var_of_choice from '/path/to/file';
+
+We can have multiple exports in same file: but only 1 default in 1 file. 
+import multiply, { PI, add } from "./math.js"; // in this, multiply is default, others are normal exports.
+
+
+
+Questions:
+What is the use of vite? What it does.
+
+JS Practice:
+Arrays and utility methods.
+Objects and utility methods.
+
+
+--- REACT ESSENTIALS ---
+Components : offer reusability, place related code in one place, and provide Separation of concern (each component performs single task only, and can be reused again and again).
+Component name must start with capital letter, and component must return a renderable view.
+We can use files with extension .jsx and .js. It depends upon build process, what we have configured.
+Components can be used as a template where same structure can be used to reder different data.
+Multiple Component instances are isolated. They do not know about other instances of same component. 
+if we use 
+<A></A>
+<A ...customProps></A>
+
+Then both are same component's instances, but are unaware of each other and work in isolation.
+
+In order to set the dynamic value in react, we will use {}. Inside curly braces, we can write any mathematical expression, or call a function which will output a string or some jsx code.
+While putting src attribute of img built in html tag, we do not use direct path, as it may be lost some where during build process.
+It is recommended to use dynamic value. 
+Normally css and images are not directly imported into javascript file. But due to build process present in react project setup, it is possible.
+
+PROPS:
+
+Values passed as component selector attributes, are called props. These enable us to use a component with dynamic data. Other wise we will show static data. 
+Component can show dynamic data using props.
+Props object must be provided in the function, even if we are not actually passing the props. It will be empty(not entirely).
+There are some inbuild props which we will always get. 
+children
+
+onClick is an event listener, but is a prop only, as they are individual components provided by react.
+We should not call the function and just pass the function as a value.
+// <button onClick={handleClick}>{props.children}</button>.
+In order to call a click listener onClick, if we have to pass a parameter, then we write code below:
+<TabButton onSelect={ () => handleClickGeneric('JSX')}>JSX</TabButton>
+Important to note: 
+React will load the component only once, if it is encountered. But there is no way to reload the component in react.
+Due to this, if we simply update the value and expect the UI to be updated. It will not happen.
+Thus we use functions like useState. (hooks, they start with use generally.)
+They must be called inside react components or custom react hooks.
+Also they must be called on top level, and not inside some nested function inside component.
+Props can also be forwarded. They are not automatically forwarded. But if we want, we can use rest operator of javascript to forward props from one component to another component.
+we will receive props like ...remainingProps in Component function arguements, and then use them as below.
+<htmlElement {a, b, c, ...remainingProps}> Instead of assigning props separately. This advanced approach reduces code written.
+This can be useful in making structural wrapper components. 
+
+In jsx, we can simply output elements of an array like below:
+{[1,2,3,4,5]} // 1 2 3 4 5
+
+If we call the function, it will be executed early, which is not the desired feature in most of the cases. We want: once user clicks button, function should be called.
+Try to have a single component in a a single file. We can have multiple components in single file, but it is not recommended.
+If we want to register different css files, component based or module based, then we have to register those files at: index.jsx
+React do not automatically take the css files into consideration.
+Also, if we include the css file import in the component jsx file (where it is being used), then also it will work.
+So, the css import in Component.jsx file, are not scoped to that component only. These styles are available to all the code. 
+If we write some content inside opening and closing tags of custom component, then react actually does not know what exactly to do with content. So it simply ignores the content by default.
+
+NEED of fragements:
+Important note about jsx, when we are returning a renderable part from a component, it must be wrapped between an element. 
+It shows error: Jsx code must have 1 parent element. 
+Also we can only return 1 element per component, not 2+ sibling elements. Also, we are calling React.createElement behind the scene, which might not work while returning 2 or more elements.
+That is why we need a wrapping div. But it is unnecessary. Now we have fragements, which is just <Fragment></Fragment> syntax, 
+which acts as wrapping element, but is not present in the dom after UI is rendered. Alternative is <> </> which avoids an import as well.
+
+HOOKS:
+
+Two points to note for useState:
+1. While updating the value of a variable which is declared using useState, the function provides the previous value automatically as an arguement if we are using the anonymous function.
+So, if we write: 
+toggleValue (v1 => !v1). Here, v1 is automatically the previous value for value variable. 
+2. If we just want to toggle the value from true to false, then code: 
+toggleValue(!v1); // incorrect.
+is not the correct approach. We should use as above.
+Reason: It reads value from render closure, and that value can be stale. Also, this function schedules the update process, but does not acts instantly. 
+Even it takes 1 mili second, it is still not instant, but is scheduled. So if we repeat, both statements will take same value and change it once only, which is not the expected behavior.
+If we repeat the toggle statement 2 times it should have no affect. But with incorrect approach, it does not happens.
+
+The update function from useState only guarantees freshness for its own state. React has no mechanism to inject the latest value of any other state. Other state variables if used are an ordinary closure variable.
+const handleClick = () => {
+  setA1(20);                       // schedules a1 = 20. setA1(20) only queues an update. Nothing is changed immediately.
+  setValue(prev => prev + a1);     // a1 is still 10 here!
+};
+
+LIFTING the state up:
+
+Use case: If there are 2 or more components, who use separate states, and they require states of each other for some purpose, then 
+We will manage the state of that variable in the closest ancestor component, who is managing or containing both components.
+This is called lifting up the state.
