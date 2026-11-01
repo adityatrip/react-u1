@@ -13,7 +13,7 @@ function App() {
     });
 
     const isValidInput = userInput.duration > 0;
-    
+
     function handleChange(inputIdentifier, newValue) {
         setUserInput((prevUserInput) => {
             return {
@@ -26,7 +26,8 @@ function App() {
     return (<>
         <Header></Header>
         <UserInput userInputProp = {userInput} onChange1={handleChange}></UserInput>
-        <Results userInput={userInput} isValidInput={isValidInput}/>
+        {isValidInput ? <Results userInput={userInput} isValidInput={isValidInput}/> : <p>invalid input provided.</p>}
+        
     </>)
 }
 
