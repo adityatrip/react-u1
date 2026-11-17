@@ -136,4 +136,16 @@ Solution: This problem is solved by css modules. So we create a component.module
 It will be scoped for that component, as due to build process, it will be uniquely added in the element, which will be for the component only.
 Any duplications in other component will not cause any issue, as it will be uniquely added by build process. 
 -----------------------
+Apart from styling in above ways, we can style using styled components.
+command to install: npm install styled-components
+
+Now below code creates a react component with styles added. The syntax is the TAGGED TEMPLATE a feature of javascript.
+const controlDiv = styled.div`
+	display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+`
+
+They have access to special children prop. 
 
