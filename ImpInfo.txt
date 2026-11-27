@@ -153,3 +153,17 @@ StrictMode component:
 There is a special component called StrictMode, which is used to wrap a component and is very useful tool for getting the help when we are getting errors.
 This can be used anywhere. Just wrap a component with it. Or wrap the root component with it, to wrap the whole application.
 This component will make the component execute twice, only in development server. 
+
+------------------
+Refs and Portals:
+------------------
+
+Refs and Portals are not the features which need to be present in every application.
+They solve some specific problems and provide an edge on some cases.
+With Refs, we can get simplified direct access to DOM elements. What exactly we can do with that access...?
+Manage values that should not be state using refs.
+With refs, how we can build a component that can expose an API.
+
+Portals: 
+Detaching DOM Rendering from JSX Structure with Portals.
+
