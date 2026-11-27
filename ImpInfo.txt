@@ -146,6 +146,10 @@ const controlDiv = styled.div`
   gap: 0.5rem;
   margin-bottom: 1.5rem;
 `
-
 They have access to special children prop. 
 
+StrictMode component: 
+
+There is a special component called StrictMode, which is used to wrap a component and is very useful tool for getting the help when we are getting errors.
+This can be used anywhere. Just wrap a component with it. Or wrap the root component with it, to wrap the whole application.
+This component will make the component execute twice, only in development server. 
