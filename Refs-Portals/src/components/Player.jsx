@@ -1,23 +1,18 @@
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 
 export default function Player() {
+  const playerName = useRef(''); // this is used to connect playerName with jsx elements. Done with help of special prop "ref"
   const [enteredPlayerName, setEnteredPlayerName] = useState('');
-  const [submitted, setSubmitted] = useState(false);
-
-  function handleChange(event) {
-    setSubmitted(false); // so that if user types or updates the name, it shows "unknown entity"
-    setEnteredPlayerName(event.target.value);
-  }
 
   function handleClick() {
-    setSubmitted(true);
+    setEnteredPlayerName(playerName.current.value);
   }
 
   return (
     <section id="player">
-      <h2>Welcome {submitted ? enteredPlayerName : 'Unknown entity'}.</h2>
+      <h2>Welcome {enteredPlayerName ? enteredPlayerName : 'Unknown entity'}.</h2>
       <p>
-        <input type="text" onChange={handleChange} value={enteredPlayerName}/>
+        <input ref={playerName} type="text"/>
         <button onClick={handleClick}>Set Name</button>
       </p>
     </section>
@@ -26,3 +21,4 @@ export default function Player() {
 
 // just to have an input value and submit the value using a button, and then displaying it some other place, we have to use usestate 2 pleaces, and write a lot of code.
 // Refs can make this a leaner approach.
+// Now using useRef, we have removed a state, and reduced the code.
