@@ -167,3 +167,5 @@ With refs, how we can build a component that can expose an API.
 Portals: 
 Detaching DOM Rendering from JSX Structure with Portals.
 
+Difference between refs and state: when we change the value of state, the component reexecutes. But when we change the value of ref, component does not reexecutes.
+So if a value does not have any impact in UI, do not use state.

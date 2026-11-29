@@ -1,11 +1,12 @@
 import { useState, useRef } from 'react';
 
 export default function Player() {
-  const playerName = useRef(''); // this is used to connect playerName with jsx elements. Done with help of special prop "ref"
+  const playerName = useRef(null); // this is used to connect playerName with jsx elements. Done with help of special prop "ref"
   const [enteredPlayerName, setEnteredPlayerName] = useState('');
 
   function handleClick() {
     setEnteredPlayerName(playerName.current.value);
+    playerName.current.value = '';
   }
 
   return (
