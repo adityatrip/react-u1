@@ -1,7 +1,11 @@
 import {forwardRef, useImperativeHandle, useRef } from 'react';
 
-const ResultModal = forwardRef(function ({result, targetTime}, ref) {
+const ResultModal = forwardRef(function ({ targetTime, remainingTime, onReset}, ref) {
     // for ref prop, in older version of react 19, we have to use forwardRef, as it will throw an error.
+
+    const userLost = remainingTime <= 0;
+    const formattedRemainingTime = (remainingTime / 1000).toFixed(2);
+    const score = Math.round((1-(remainingTime/(targetTime * 1000))) * 100);
 
     const dialog = useRef(null);
 
@@ -16,10 +20,11 @@ const ResultModal = forwardRef(function ({result, targetTime}, ref) {
     // This helps in detatching the opening logic from TimerChallenge.jsx and other devs have to change ResultModal.jsx only.
 
     return <dialog ref={dialog} className="result-modal">
-        <h2>You {result}</h2>
+        {userLost && <h2>You lost</h2>}
+        {!userLost && <h2>Your score: {score}</h2>}
         <p>The target time was <strong>{targetTime} seconds</strong>.</p>
-        <p>You stopped the timer with <strong>x seconds left</strong>.</p>
-        <form method="dialog">
+        <p>You stopped the timer with <strong>{formattedRemainingTime} seconds left</strong>.</p>
+        <form method="dialog" onSubmit={onReset}>
             <button>Close</button>
         </form>
     </dialog>
