@@ -1,4 +1,5 @@
-import {forwardRef, useImperativeHandle, useRef } from 'react';
+import { forwardRef, useImperativeHandle, useRef } from 'react';
+import { createPortal } from 'react-dom';
 
 const ResultModal = forwardRef(function ({ targetTime, remainingTime, onReset}, ref) {
     // for ref prop, in older version of react 19, we have to use forwardRef, as it will throw an error.
@@ -19,7 +20,7 @@ const ResultModal = forwardRef(function ({ targetTime, remainingTime, onReset}, 
     // above code is written to expose a method open, which will open the dialog, or is responsible for opening ResultModal.
     // This helps in detatching the opening logic from TimerChallenge.jsx and other devs have to change ResultModal.jsx only.
 
-    return <dialog ref={dialog} className="result-modal">
+    return createPortal(<dialog ref={dialog} className="result-modal">
         {userLost && <h2>You lost</h2>}
         {!userLost && <h2>Your score: {score}</h2>}
         <p>The target time was <strong>{targetTime} seconds</strong>.</p>
@@ -27,7 +28,8 @@ const ResultModal = forwardRef(function ({ targetTime, remainingTime, onReset}, 
         <form method="dialog" onSubmit={onReset}>
             <button>Close</button>
         </form>
-    </dialog>
+    </dialog>, 
+    document.getElementById('modal'))
 });
 
 export default ResultModal;

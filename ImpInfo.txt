@@ -169,3 +169,12 @@ Detaching DOM Rendering from JSX Structure with Portals.
 
 Difference between refs and state: when we change the value of state, the component reexecutes. But when we change the value of ref, component does not reexecutes.
 So if a value does not have any impact in UI, do not use state.
+
+Portals:
+Portals are the way to make the jsx code be present on an element (we want) instead of its position (where programitically it is positioned in code).
+
+import {createPortal} from 'react-dom';
+wrap the returned jsx code inside method createPortal, which takes 2 arguements. first is jsx code, second is the element inside which we want the jsx code be rendered.
+Here we can write simple javascript (use normal browser api) like document.getElementById, className, etc.
+
+and it will be done accordingly.
