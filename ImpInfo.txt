@@ -116,3 +116,65 @@ LIFTING the state up:
 Use case: If there are 2 or more components, who use separate states, and they require states of each other for some purpose, then 
 We will manage the state of that variable in the closest ancestor component, who is managing or containing both components.
 This is called lifting up the state.
+
+
+CSS Section:
+-----------------------
+
+We can have normal css files in react app, (one or many), inject it in main.jsx (or any component.jsx) and vite will automatically inject it in head section of the DOM.
+Second way is to apply inline styles. 
+
+IMPORTANT: We might use a single state's functionality of calling component function again on value change, to just update some values and not apply useState for every value that changes.
+
+We can have 2 more ways to inject a class dynamically.
+1. <input className={tempVar ? 'invalid' : undefined } >// here a ternary operator is required, because if tempVar is false, then class=false, will be there in DOM, resulting in a console error, that class has invalid data type (can be string, but is boolean)
+2. <label className={`label ${emailNotValid ? 'invalid' : ''} ${} ${}`}>// Here, we can have multiple dynamic texts (which are class selectors in our css files, where there are rules for those words) or empty ''.
+
+problem statement: If we have a css class name in one component, and we use it in other component (by mistake), then that class will be used there.
+It is not scoped to a certain component only.
+Solution: This problem is solved by css modules. So we create a component.module.css file, import all classes clubbed inside a var classes (or any name of choice), and then extract it and use it wherever we want. 
+It will be scoped for that component, as due to build process, it will be uniquely added in the element, which will be for the component only.
+Any duplications in other component will not cause any issue, as it will be uniquely added by build process. 
+-----------------------
+Apart from styling in above ways, we can style using styled components.
+command to install: npm install styled-components
+
+Now below code creates a react component with styles added. The syntax is the TAGGED TEMPLATE a feature of javascript.
+const controlDiv = styled.div`
+	display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+`
+They have access to special children prop. 
+
+StrictMode component: 
+
+There is a special component called StrictMode, which is used to wrap a component and is very useful tool for getting the help when we are getting errors.
+This can be used anywhere. Just wrap a component with it. Or wrap the root component with it, to wrap the whole application.
+This component will make the component execute twice, only in development server. 
+
+------------------
+Refs and Portals:
+------------------
+
+Refs and Portals are not the features which need to be present in every application.
+They solve some specific problems and provide an edge on some cases.
+With Refs, we can get simplified direct access to DOM elements. What exactly we can do with that access...?
+Manage values that should not be state using refs.
+With refs, how we can build a component that can expose an API.
+
+Portals: 
+Detaching DOM Rendering from JSX Structure with Portals.
+
+Difference between refs and state: when we change the value of state, the component reexecutes. But when we change the value of ref, component does not reexecutes.
+So if a value does not have any impact in UI, do not use state.
+
+Portals:
+Portals are the way to make the jsx code be present on an element (we want) instead of its position (where programitically it is positioned in code).
+
+import {createPortal} from 'react-dom';
+wrap the returned jsx code inside method createPortal, which takes 2 arguements. first is jsx code, second is the element inside which we want the jsx code be rendered.
+Here we can write simple javascript (use normal browser api) like document.getElementById, className, etc.
+
+and it will be done accordingly.
