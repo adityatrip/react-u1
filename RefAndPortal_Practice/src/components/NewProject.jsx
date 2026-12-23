@@ -1,7 +1,26 @@
 import  Input  from './Input.jsx';
 import Button from './Button.jsx';
+import { useRef } from 'react';
 
-export default function NewProject() {
+export default function NewProject({action}) {
+
+    const title = useRef();
+    const description = useRef();
+    const dueDate = useRef();
+
+    function logDetails() {
+        const enteredTitle = title.current.value;
+        const enteredDesc = description.current.value;
+        const enteredDueDate = dueDate.current.value
+        console.log(enteredTitle, enteredDesc, enteredDueDate);
+
+        action({
+            title: enteredTitle,
+            description: enteredDesc,
+            dueDate: enteredDueDate
+        });
+    }
+
     return <div className='w-[35rem] mt-16'>
         <menu className="flex items-center justify-end gap-4 my-4">
             <li>
@@ -10,13 +29,13 @@ export default function NewProject() {
                 </button>
             </li>
             <li>
-                <Button>Save</Button>
+                <Button onClick={logDetails}>Save</Button>
             </li>
         </menu>
         <div>
-            <Input label="Title" isTextArea={false}/>
-            <Input label="Description" isTextArea/>
-            <Input label="Due Date" isTextArea={false}/>
+            <Input type='text' label="Title" isTextArea={false} ref={title} />
+            <Input label="Description" isTextArea ref={description} />
+            <Input type="date" label="Due Date" isTextArea={false} ref={dueDate}/>
         </div>
     </div>
 }
