@@ -7,9 +7,17 @@ export default function ProjectsSidebar({onStartAddProject, projects}) {
             className="mb-8 font-bold uppercase md:text-xl text-stone-200">
                 Your projects
         </h2>
-        <ul>
-            {projects.map((el) => <li key={el.id}>{el.title}</li> )}
-        </ul>
         <Button onClick={onStartAddProject}>Add project</Button>
+        <ul className='mt-4'>
+            {projects.map((proj) => (
+                <li key={proj.id}>
+                    <button 
+                        className='w-full text-left px-2 py-1 rounded-sm my-1 text-stone-400 hover:text-stone-200 hover:bg-stone-800'>
+                        {proj.title}
+                    </button>
+                </li>
+            )
+            )}
+        </ul>
     </aside>
 }

@@ -27,8 +27,6 @@ function App() {
         id: Math.random()
       };
 
-      projectState.selectedProjectId = undefined;
-
       return {
         ...prevState,
         selectedProjectId: undefined, // need to check how? // closing popup
