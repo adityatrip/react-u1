@@ -46,6 +46,14 @@ function App() {
     });
   }
   
+  function handleSelectProject(id) {
+    setProjectState((prevState) => {
+      return {
+        ...prevState,
+        selectedProjectId: id
+      }
+    });
+  }
 
   if (projectState.selectedProjectId === null) {
     content = <NewProject action={handleAddProject} cancelAction={onCancel}/>;
@@ -55,7 +63,10 @@ function App() {
 
   return (
     <main className="h-screen my-8 flex gap-8">
-      <ProjectsSidebar onStartAddProject={handleStartAddProject} projects={projectState.projects}></ProjectsSidebar>
+      <ProjectsSidebar 
+        onStartAddProject={handleStartAddProject}
+        projects={projectState.projects}
+        onSelectProject={handleSelectProject}></ProjectsSidebar>
       {content}
     </main>
   );
