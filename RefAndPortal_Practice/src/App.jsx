@@ -3,6 +3,7 @@ import { useState } from 'react';
 import ProjectsSidebar from "./components/ProjectsSidebar";
 import NewProject from './components/NewProject';
 import NoProjectSelected from "./components/NoProjectSelected";
+import SelectedProject from './components/SelectedProject';
 
 function App() {
 
@@ -35,7 +36,18 @@ function App() {
     })
   }
 
-  let content;
+  function handleDeleteProject() {
+    setProjectState((prevState) => {
+      return {
+        ...prevState,
+        selectedProjectId: undefined,
+        projects : prevState.projects.filter((proj) => proj.id !== prevState.selectedProjectId)
+      }
+    })
+  }
+
+  const selectedProjectId = projectState.projects.find(proj => proj.id === projectState.selectedProjectId);
+  let content = <SelectedProject project={selectedProjectId} onDelete={handleDeleteProject}/>;
 
   function onCancel() {
     setProjectState((prevState) => {
