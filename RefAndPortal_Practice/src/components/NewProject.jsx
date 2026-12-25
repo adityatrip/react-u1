@@ -3,7 +3,7 @@ import Button from './Button.jsx';
 import { useRef } from 'react';
 import Modal from './Modal.jsx';
 
-export default function NewProject({action}) {
+export default function NewProject({action, cancelAction}) {
 
     const modalRef = useRef();
     const title = useRef();
@@ -30,13 +30,13 @@ export default function NewProject({action}) {
 
     return <>
     <Modal ref={modalRef} btnCaption='Close'>
-        <h2>Invalid Input</h2>
-        <p>Please check entered values. It looks like something is empty.</p>
+        <h2 className='my-4 text-xl font-bold text-stone-700'>Invalid Input</h2>
+        <p className="text-stone-600 mb-4">Please check entered values. It looks like something is empty.</p>
     </Modal>
         <div className='w-[35rem] mt-16'>
             <menu className="flex items-center justify-end gap-4 my-4">
                 <li>
-                    <button className="text-stone-800 hover:text-stone-950">
+                    <button onClick={cancelAction} className="text-stone-800 hover:text-stone-950">
                         Cancel
                     </button>
                 </li>

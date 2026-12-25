@@ -29,7 +29,7 @@ function App() {
 
       return {
         ...prevState,
-        selectedProjectId: undefined, // need to check how? // closing popup
+        selectedProjectId: undefined,
         projects: [...prevState.projects, newProject]
       }
     })
@@ -37,8 +37,18 @@ function App() {
 
   let content;
 
+  function onCancel() {
+    setProjectState((prevState) => {
+      return {
+        ...prevState,
+        selectedProjectId: undefined
+      }
+    });
+  }
+  
+
   if (projectState.selectedProjectId === null) {
-    content = <NewProject action={handleAddProject}/>;
+    content = <NewProject action={handleAddProject} cancelAction={onCancel}/>;
   } else if (projectState.selectedProjectId === undefined) {
     content = <NoProjectSelected onStartAddProject={handleStartAddProject} />;
   }
