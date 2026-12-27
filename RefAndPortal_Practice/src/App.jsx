@@ -9,8 +9,33 @@ function App() {
 
   const [projectState, setProjectState] = useState({
     selectedProjectId: undefined,
-    projects: []
+    projects: [],
+    tasks: []
   });
+
+  function handleAddTask(text) {
+    setProjectState(prevState => {
+      const newTask = { 
+        text: text,
+        projectId: prevState.selectedProjectId,
+        id: Math.random()
+      };
+
+      return {
+        ...prevState,
+        tasks: [...prevState.tasks, newTask]
+      }
+    })
+  }
+
+  function handleDeleteTask(taskId) {
+    setProjectState((prevState) => {
+      return {
+        ...prevState,
+        tasks : prevState.tasks.filter((t) => t.id !== taskId)
+      }
+    })
+  }
 
   function handleStartAddProject() {
     setProjectState((prevState) => {
@@ -47,7 +72,12 @@ function App() {
   }
 
   const selectedProjectId = projectState.projects.find(proj => proj.id === projectState.selectedProjectId);
-  let content = <SelectedProject project={selectedProjectId} onDelete={handleDeleteProject}/>;
+  let content = <SelectedProject 
+    project={selectedProjectId}
+    onDelete={handleDeleteProject}
+    onAddTask={handleAddTask}
+    onDeleteTask={handleDeleteTask}
+    tasks={projectState.tasks}/>;
 
   function onCancel() {
     setProjectState((prevState) => {
@@ -78,7 +108,8 @@ function App() {
       <ProjectsSidebar 
         onStartAddProject={handleStartAddProject}
         projects={projectState.projects}
-        onSelectProject={handleSelectProject}></ProjectsSidebar>
+        onSelectProject={handleSelectProject}
+        selectedProjectId={projectState.selectedProjectId}></ProjectsSidebar>
       {content}
     </main>
   );

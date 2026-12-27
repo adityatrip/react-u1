@@ -178,3 +178,5 @@ wrap the returned jsx code inside method createPortal, which takes 2 arguements.
 Here we can write simple javascript (use normal browser api) like document.getElementById, className, etc.
 
 and it will be done accordingly.
+
+Prop Drilling: passing necessary prop from parent to deep nested child. This results in passing props to middle components of the chain, which is redundant in a way.
