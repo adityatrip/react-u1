@@ -180,3 +180,7 @@ Here we can write simple javascript (use normal browser api) like document.getEl
 and it will be done accordingly.
 
 Prop Drilling: passing necessary prop from parent to deep nested child. This results in passing props to middle components of the chain, which is redundant in a way.
+
+ADVANCED STATE MANAGEMENT:
+
+1. Component composition: 
