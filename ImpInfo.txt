@@ -183,4 +183,5 @@ Prop Drilling: passing necessary prop from parent to deep nested child. This res
 
 ADVANCED STATE MANAGEMENT:
 
-1. Component composition: 
+1. Component composition: A -> B -> C. If props flow like this, then component B becomes wrapper and component C is used inside component A. In this way, we can avoid Prop drilling up to some extent.
+But this is not a very good and proper solution. It makes a component wrapper, and results too much code in parent component. 
