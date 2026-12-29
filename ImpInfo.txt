@@ -185,3 +185,9 @@ ADVANCED STATE MANAGEMENT:
 
 1. Component composition: A -> B -> C. If props flow like this, then component B becomes wrapper and component C is used inside component A. In this way, we can avoid Prop drilling up to some extent.
 But this is not a very good and proper solution. It makes a component wrapper, and results too much code in parent component. 
+
+2. Context API: It is an API which solves the prop drilling problem by storing the values required by child components, and then providing them by wrapping them. [As did in store/shopping-cart.jsx].
+
+For older version of react 19, we have to use <Component.Provider> ... </Component.Provider> // Note that Provider is also a component.
+To use the context, we use "useContext" hook or "use". Both works same.
+"use" hook is only available in version 19 or higher. It can be used inside if statements, unlike "useContext" hook.
