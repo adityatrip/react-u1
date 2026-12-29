@@ -67,10 +67,13 @@ function App() {
     });
   }
 
-  const defaultContextValue = {items: []}
+  const contextValue = {
+    items: shoppingCart.items,
+    addItemToCart: handleAddItemToCart
+  }
 
   return (
-    <CartContext.Provider value={defaultContextValue}>
+    <CartContext.Provider value={contextValue}>
       <Header
         cart={shoppingCart}
         onUpdateCartItemQuantity={handleUpdateCartItemQuantity}
