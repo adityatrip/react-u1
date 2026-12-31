@@ -195,3 +195,5 @@ So instead of passing props, we import the context and use the context using hoo
 Just like .Provider, there is another component called .Consumer . It has some special syntax, an anonymous function that should be passed between opening and closing tags of the context between {} which would automatically receive context parameter and we can use it. This is basically used in older version of react. This is an alternative of use/useContext hook. But using use/useContext is standard as per react.
 Context is an object, which returns components like Provider, Consumer.
 If the value of the context is changed by some other part of app, then the component using the context is re-executed by react. This is just like react state hooks.
+
+Now if we do the setup of having context and using it in multiple parent components (each parent contains huge child components), then we have to much code in parent components which is not good. The amount of code written is more than a developer can manage. Hence we can try to out source states and Contexts in a separate component. 
